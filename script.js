@@ -70,6 +70,42 @@ function fibonacci(terms) {
     return sequence;
 }
 
+/* ---------- Level 1: Bitwise Operations ---------- */
+
+function bitwiseAND(a, b) {
+    return a & b;
+}
+
+function bitwiseOR(a, b) {
+    return a | b;
+}
+
+function bitwiseXOR(a, b) {
+    return a ^ b;
+}
+
+/* ---------- Level 2: A Redundant Function ---------- */
+
+function redundant(str) {
+    return function () {
+        return str;
+    };
+}
+
+/* ---------- Level 3: Get Notes Distribution ---------- */
+
+function getNotesDistribution(students) {
+    const validNotes = [1, 2, 3, 4, 5];
+
+    return students
+        .flatMap(student => student.notes)
+        .filter(note => validNotes.includes(note))
+        .reduce((distribution, note) => {
+            distribution[note] = (distribution[note] || 0) + 1;
+            return distribution;
+        }, {});
+}
+
 /* ---------- Demo / Console Output ---------- */
 
 console.log('Reverse String:', reverseString('hello world'));
@@ -85,3 +121,15 @@ console.log('Factorial of 5:', factorial(5));
 console.log('Is 17 Prime?', isPrime(17));
 console.log('Is 18 Prime?', isPrime(18));
 console.log('Fibonacci (8 terms):', fibonacci(8));
+
+console.log('Bitwise AND (7, 12):', bitwiseAND(7, 12));
+console.log('Bitwise OR (7, 12):', bitwiseOR(7, 12));
+console.log('Bitwise XOR (7, 12):', bitwiseXOR(7, 12));
+
+const f1 = redundant('apple');
+console.log('Redundant:', f1());
+
+console.log('Notes Distribution:', getNotesDistribution([
+    { name: 'Steve', notes: [5, 5, 3, -1, 6] },
+    { name: 'John', notes: [3, 2, 5, 0, -3] }
+]));
